@@ -212,7 +212,8 @@ fetch('https://api.github.com/repos/KGN-GROUP/kgn-group-website-/contents/')
 .then(r=>r.json()).then(files=>{imgs=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));draw();show()})
 .catch(e=>cats.innerHTML='Photo load nahi hui, refresh karo');
 function svcImg(i){let p=JSON.parse(localStorage.svcPhotos||'{}');
-return p[i]||(imgs[i]?imgs[i].download_url:'')}
+let order=[11,0,10,6,13,8,2,7,14,3,4,12,5,1,9];
+return p[i]||(imgs[order[i]]?imgs[order[i]].download_url:'')}
 function card(i){return '<div class="card" onclick="openDetail('+i+')"><img src="'+svcImg(i)+'"><b>'+data[i][0]+'</b><br><small style="color:#c9a227">Detail Dekho ›</small></div>'}
 function draw(){let q=search.value.toLowerCase();
 cats.innerHTML=data.map((d,i)=>i).filter(i=>!q||data[i][0].toLowerCase().includes(q)).map(card).join('')||'Ye service nahi mili';
