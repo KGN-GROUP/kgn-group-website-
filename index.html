@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KGN GROUP</title>
-<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block}.gold{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:25px;font-weight:bold}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}</style></head>
+<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227;z-index:5}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block}.gold{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:25px;font-weight:bold}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}#modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;overflow:auto;padding:16px}#box{background:#151515;border:1px solid #c9a227;border-radius:16px;max-width:600px;margin:20px auto;padding:20px;line-height:1.8}#box img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px}</style></head>
 <body>
 <div style="text-align:center;padding:8px;font-size:12px">✉️ kgngroupinfo@gmail.com 🇮🇳 +91 9650705808 🇸🇦 +966 541337646</div>
 <header><b>🏢 KGN GROUP</b><small>YOUR TRUSTED SERVICE PARTNER • SINCE JUNE 2011</small>
@@ -16,7 +16,7 @@
 <p>KGN GROUP ki shuruaat <b>June 2011</b> me <b>Delhi, India</b> se hui thi. 15 saal se zyada ke tajurbe ke saath KGN GROUP India me customers ka bharosa ban chuka hai. Electronics, CCTV, Networking, Telecommunication, AC, Electrical, Smart Home aur Maintenance ke verified professionals hamare paas hain.</p>
 <p>Ab hum Saudi Arabia me service shuru karne ja rahe hain. <b>Coming Soon in Saudi Arabia.</b></p></section>
 
-<div class="wrap" id="services"><h2>Our Service <span>Categories</span></h2><div class="grid" id="cats">Photo load ho rahi hai...</div></div>
+<div class="wrap" id="services"><h2>Our Service <span>Categories</span></h2><p>Photo par dabao, us service ki puri detail khulegi.</p><div class="grid" id="cats">Photo load ho rahi hai...</div></div>
 
 <section id="awards"><h2>Our Journey & <span>Achievements</span></h2>
 <p><b style="color:#c9a227">June 2011</b> — Shuruaat Delhi, India se hui.</p>
@@ -55,21 +55,47 @@
 <a href="#" style="color:#888" onclick="adminLogin();return false">Admin Login</a></footer>
 <a class="wa" href="https://wa.me/966541337646">💬</a>
 
+<div id="modal"><div id="box">
+<button class="gold" style="float:right" onclick="modal.style.display='none'">✕ Band Karo</button>
+<h2 id="mtitle"></h2><img id="mimg"><div id="mdesc"></div>
+<p>🛡️ Verified Professional &nbsp; ⚡ Quick Service &nbsp; 🎧 24/7 Support</p>
+<button class="gold" style="width:100%" onclick="bookNow()">Book Karo</button>
+</div></div>
+
 <script>
-let names=["Electronics","CCTV & Security System","Networking & Internet","Telecommunication","EPABX","Video Door Phone","Audio Door Phone","Automation","Smart Home","Electrical","AC & HVAC","Home Appliances","Preventive Maintenance","Emergency Maintenance","Renovation"];
+let data=[
+["Electronics","TV, LED, LCD repair aur installation|Home theatre aur speaker setup|Inverter, battery aur stabilizer service|Electronic board level repair|Naye electronic item ki fitting"],
+["CCTV & Security System","CCTV camera installation, ghar dukaan office ke liye|DVR, NVR setup aur hard disk lagana|Mobile par live camera dekhna, remote viewing|Purane camera ki repair aur wire change|Night vision, IP camera aur wireless camera"],
+["Networking & Internet","WiFi router setup aur signal badhana|LAN cable bichhana aur network point banana|Office network setup, switch aur server rack|Internet slow problem theek karna|Access point aur repeater lagana"],
+["Telecommunication","Telephone line installation aur repair|Intercom system lagana|Fiber optic cable ka kaam|Signal booster lagana|Office communication setup"],
+["EPABX","EPABX system installation, office ke liye|Extension number setup karna|Purane EPABX ki repair aur programming|Intercom phone lagana aur wire bichhana|Call transfer aur recording setup"],
+["Video Door Phone","Video door phone installation|Darwaze par camera aur andar screen lagana|Lock ke saath connect karna|Purane system ki repair|Villa aur building ke liye pura setup"],
+["Audio Door Phone","Audio door phone installation|Bell aur speaker system lagana|Building intercom setup|Wire aur handset repair|Gate se ghar tak baat karne ka system"],
+["Automation","Gate automation, remote se gate kholna|Light aur fan automation|Motor aur shutter automation|Sensor lagana|Office aur ghar ka smart control"],
+["Smart Home","Mobile se light, fan, AC control|Smart switch aur smart plug lagana|Voice control setup, Alexa Google|Smart lock installation|Pura ghar smart banana"],
+["Electrical","Wiring aur rewiring ka kaam|MCB, switch board aur socket lagana|Light, fan, chandelier installation|Short circuit aur fault theek karna|Inverter aur generator connection"],
+["AC & HVAC","AC installation aur shifting|AC service, gas bharna aur cooling theek karna|Split, window aur central AC repair|Duct cleaning aur HVAC maintenance|AC ki pipe aur wire ka kaam"],
+["Home Appliances","Fridge, washing machine repair|Microwave, oven aur geyser service|RO water purifier installation aur service|Chimney aur gas stove repair|Sab home appliance ki fitting"],
+["Preventive Maintenance","Har mahine regular checkup|AC, CCTV, electrical ki samay par service|Office aur building ka maintenance contract|Problem aane se pehle roktham|Report aur record rakhna"],
+["Emergency Maintenance","24 ghante emergency service|Bijli, paani, AC ki turant repair|Raat ko bhi technician bhejna|Jaldi se jaldi kaam pura karna|Ghar, dukaan, office sab ke liye"],
+["Renovation","Ghar aur office ka renovation|Paint, tile aur false ceiling ka kaam|Kitchen aur bathroom banana|Wiring aur plumbing ke saath pura kaam|Purani jagah ko naya banana"]];
 let countries=[["Saudi Arabia","10 SAR"],["India","₹235"],["USA","$2.67"],["UAE","9.8 AED"],["Qatar","9.7 QAR"],["Kuwait","0.82 KWD"],["Oman","1.03 OMR"],["Pakistan","Rs 745"],["Bangladesh","৳325"],["Nepal","Rs 375"]];
 vcountry.innerHTML=lcountry.innerHTML=countries.map((c,i)=>'<option value="'+i+'">'+c[0]+' — '+c[1]+'</option>').join('');
-cservice.innerHTML=vservice.innerHTML=names.map(n=>'<option>'+n+'</option>').join('');
+cservice.innerHTML=vservice.innerHTML=data.map(d=>'<option>'+d[0]+'</option>').join('');
 function rate(){charge.innerHTML='<b>Lead Charge: '+countries[vcountry.value][1]+' (10 SAR ke barabar)</b>'}
+let cur=0;
 fetch('https://api.github.com/repos/KGN-GROUP/kgn-group-website-/contents/')
 .then(r=>r.json()).then(files=>{
 let imgs=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));
-let h=imgs.map((f,i)=>'<div class="card" onclick="pick(\''+(names[i]||'Service')+'\')"><img src="'+f.download_url+'"><b>'+(names[i]||'KGN Service')+'</b></div>').join('');
+let h=imgs.map((f,i)=>'<div class="card" onclick="openDetail('+i+',\''+f.download_url+'\')"><img src="'+f.download_url+'"><b>'+(data[i]?data[i][0]:'KGN Service')+'</b><br><small style="color:#c9a227">Detail Dekho ›</small></div>').join('');
 cats.innerHTML=h||'Photo nahi mili';gal.innerHTML=h;
 }).catch(e=>cats.innerHTML='Photo load nahi hui, refresh karo');
+function openDetail(i,img){cur=i;mtitle.innerHTML=data[i]?data[i][0]:'KGN Service';mimg.src=img;
+mdesc.innerHTML='<h3 style="color:#c9a227">Is service me kya kya kaam hota hai:</h3>'+(data[i]?data[i][1].split('|').map(x=>'✅ '+x+'<br>').join(''):'');
+modal.style.display='block';modal.scrollTop=0}
+function bookNow(){modal.style.display='none';if(data[cur])cservice.value=data[cur][0];go('customer')}
 let otp={};
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function pick(s){cservice.value=s;go('customer')}
 function sendOtp(t){otp[t]=Math.floor(1000+Math.random()*9000);document.getElementById(t+'otpbox').innerHTML='<h3 style="color:#c9a227;text-align:center">OTP: '+otp[t]+'</h3>'}
 function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=JSON.parse(localStorage.leads||'[]');l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value});localStorage.leads=JSON.stringify(l);alert('Booking Done');show()}
 function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');alert('Vendor Registered')}
