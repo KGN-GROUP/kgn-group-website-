@@ -1,37 +1,42 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KGN GROUP</title>
-<style>body{font-family:Arial;margin:0;background:#f4f6f8}header{background:#0b2a4a;color:#fff;padding:18px;text-align:center}section{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px;border:1px solid #ccc}button{background:#f5a400;border:0;font-weight:bold}.otp{background:#e8f7e8;padding:12px;text-align:center;font-size:20px;font-weight:bold}</style></head>
-<body><header><h1>KGN GROUP</h1><p>Home Services in Saudi Arabia</p></header>
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef2f7;color:#12263a}header{background:linear-gradient(135deg,#071d33,#0b4f7c);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border-radius:50%;background:#f5a400;color:#071d33;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:3px solid #fff}.hero{padding:28px 18px;text-align:center;background:#fff}.hero h1{margin:6px 0;font-size:30px}.hero span{color:#f5a400}.btn{background:#f5a400;border:0;padding:13px 20px;border-radius:25px;font-weight:bold;margin:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px;max-width:1000px;margin:auto}.card{background:#fff;padding:20px;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0002;font-size:34px}.card b{display:block;font-size:16px;margin-top:8px}section{background:#fff;margin:16px auto;padding:20px;border-radius:16px;max-width:760px;box-shadow:0 3px 12px #0002}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px}section button{width:100%;background:#0b4f7c;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;margin:6px 0}.otp{background:#e8f7e8;padding:13px;text-align:center;font-size:20px;font-weight:bold;border-radius:10px}footer{background:#071d33;color:#fff;text-align:center;padding:20px}@media(max-width:600px){.hero h1{font-size:24px}section{margin:12px}}</style></head>
+<body>
+<header><div class="logo">KGN</div><div><b style="font-size:22px">KGN GROUP</b><br><small>Trusted Home Services • Saudi Arabia</small></div></header>
+<div class="hero"><h1>Book Trusted <span>Home Services</span></h1><p>AC • Plumbing • Electrician • Cleaning • Painting</p><button class="btn" onclick="go('customer')">Book Service</button><button class="btn" onclick="go('vendor')">Join as Vendor</button></div>
 
-<section><h2>Customer Booking</h2>
+<div class="grid">
+<div class="card">❄️<b>AC Repair</b></div><div class="card">🔧<b>Plumbing</b></div><div class="card">⚡<b>Electrician</b></div><div class="card">🧹<b>Cleaning</b></div><div class="card">🎨<b>Painting</b></div><div class="card">🪚<b>Carpentry</b></div>
+</div>
+
+<section id="customer"><h2>👤 Customer Booking</h2>
 <input id="cname" placeholder="Your Name"><input id="cphone" placeholder="Mobile Number">
-<select id="cservice"><option>AC Repair</option><option>Plumbing</option><option>Electrician</option><option>Cleaning</option><option>Painting</option></select>
-<textarea id="caddr" placeholder="Address"></textarea>
+<select id="cservice"><option>AC Repair</option><option>Plumbing</option><option>Electrician</option><option>Cleaning</option><option>Painting</option><option>Carpentry</option></select>
+<textarea id="caddr" placeholder="Full Address"></textarea>
 <button onclick="sendOtp('c')">Send OTP</button><div id="cotpbox"></div>
 <input id="cotp" placeholder="Enter OTP"><button onclick="book()">Verify & Book Service</button></section>
 
-<section><h2>Vendor Registration</h2>
-<input id="vname" placeholder="Vendor Name"><input id="vphone" placeholder="Mobile Number">
-<select id="vservice"><option>AC Repair</option><option>Plumbing</option><option>Electrician</option><option>Cleaning</option><option>Painting</option></select>
+<section id="vendor"><h2>🛠️ Vendor Registration</h2>
+<input id="vname" placeholder="Vendor / Shop Name"><input id="vphone" placeholder="Mobile Number">
+<select id="vservice"><option>AC Repair</option><option>Plumbing</option><option>Electrician</option><option>Cleaning</option><option>Painting</option><option>Carpentry</option></select>
 <button onclick="sendOtp('v')">Send OTP</button><div id="votpbox"></div>
-<input id="votp" placeholder="Enter OTP"><button onclick="vendor()">Verify & Register Vendor</button></section>
+<input id="votp" placeholder="Enter OTP"><button onclick="vendor()">Verify & Register</button></section>
 
-<section><h2>Admin - Payment Settings</h2>
-<input id="fee" placeholder="Lead Fee SAR" value="10">
-<input id="gateway" placeholder="Gateway Name / API Key">
+<section><h2>🔐 Admin - Payment Settings</h2>
+<input id="fee" value="10" placeholder="Lead Fee SAR"><input id="gateway" placeholder="Gateway Name / API Key">
 <input id="bank" placeholder="Bank Name"><input id="iban" placeholder="IBAN / Account Number">
 <button onclick="savePay()">Save Payment Settings</button><div id="payshow"></div></section>
 
-<section><h2>Leads</h2><div id="leads"></div></section>
+<section><h2>📋 New Leads</h2><div id="leads"></div></section>
+<footer><b>KGN GROUP</b><br>Trusted Service • Genuine Leads • Better Business<br>kgngroupinfo@gmail.com</footer>
 
 <script>
 let otp={};
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 function sendOtp(t){otp[t]=Math.floor(1000+Math.random()*9000);document.getElementById(t+'otpbox').innerHTML='<div class="otp">Your OTP is '+otp[t]+'</div>'}
-function book(){if(document.getElementById('cotp').value!=otp.c)return alert('Wrong OTP');
-let l=JSON.parse(localStorage.leads||'[]');l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value});localStorage.leads=JSON.stringify(l);alert('Booking Done');show()}
-function vendor(){if(document.getElementById('votp').value!=otp.v)return alert('Wrong OTP');alert('Vendor Registered')}
-function savePay(){localStorage.pay=JSON.stringify({fee:fee.value,gateway:gateway.value,bank:bank.value,iban:iban.value});alert('Saved');show()}
-function show(){let l=JSON.parse(localStorage.leads||'[]');leads.innerHTML=l.map((x,i)=>'<p>'+x.service+' - '+x.name+' <button onclick="unlock('+i+')">Pay 10 SAR to Unlock</button></p>').join('')||'No leads yet';
-let p=JSON.parse(localStorage.pay||'{}');payshow.innerHTML=p.bank?'<p>Pay to: '+p.bank+'<br>IBAN: '+p.iban+'<br>Fee: '+p.fee+' SAR</p>':''}
-function unlock(i){let l=JSON.parse(localStorage.leads||'[]');alert('Customer: '+l[i].name+'\nPhone: '+l[i].phone+'\nAddress: '+l[i].addr)}
+function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=JSON.parse(localStorage.leads||'[]');l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value});localStorage.leads=JSON.stringify(l);alert('✅ Booking Done');show()}
+function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');alert('✅ Vendor Registered')}
+function savePay(){localStorage.pay=JSON.stringify({fee:fee.value,bank:bank.value,iban:iban.value,gateway:gateway.value});alert('✅ Saved');show()}
+function show(){let l=JSON.parse(localStorage.leads||'[]');leads.innerHTML=l.map((x,i)=>'<p><b>'+x.service+'</b> - '+x.name+'<br><button onclick="unlock('+i+')">Pay 10 SAR to Unlock</button></p>').join('')||'No leads yet';let p=JSON.parse(localStorage.pay||'{}');payshow.innerHTML=p.bank?'<p>Pay to: '+p.bank+'<br>IBAN: '+p.iban+'</p>':''}
+function unlock(i){let l=JSON.parse(localStorage.leads||'[]');alert(l[i].name+'\n'+l[i].phone+'\n'+l[i].addr)}
 show();
 </script></body></html>
