@@ -1,44 +1,64 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KGN GROUP</title>
-<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227;z-index:5}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block;cursor:pointer}nav a.on{color:#c9a227;font-weight:bold}.gold{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;margin:4px}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}.page{display:none}.page.show{display:block}#modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;overflow:auto;padding:16px}#box{background:#151515;border:1px solid #c9a227;border-radius:16px;max-width:600px;margin:20px auto;padding:20px;line-height:1.8}#box img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px}.star{font-size:34px;cursor:pointer;color:#555}.on{color:#c9a227}</style></head>
+<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227;z-index:5}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block;cursor:pointer}nav a.on{color:#c9a227;font-weight:bold}.gold{background:#c9a227;color:#000;border:0;padding:11px 18px;border-radius:25px;font-weight:bold;margin:4px}.green{background:#1db954;color:#fff;border:0;padding:11px 18px;border-radius:25px;font-weight:bold;margin:4px}.red{background:#c0392b;color:#fff;border:0;padding:11px 18px;border-radius:25px;font-weight:bold;margin:4px}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}.page{display:none}.page.show{display:block}#modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;overflow:auto;padding:16px}#box{background:#151515;border:1px solid #c9a227;border-radius:16px;max-width:600px;margin:20px auto;padding:20px;line-height:1.8}#box img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px}.star{font-size:34px;cursor:pointer;color:#555}.on{color:#c9a227}.map{position:relative;background:#0d2137;border:1px solid #c9a227;border-radius:16px;overflow:hidden}.map img{width:100%;display:block;opacity:.85;filter:invert(1) sepia(1) saturate(2) hue-rotate(5deg)}.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:22px}.pin small{display:block;background:#000c;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;white-space:nowrap}.badge{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;margin:4px}.live{background:#1db954;color:#fff}.soon{background:#c9a227;color:#000}.plan{background:#2b6cb0;color:#fff}.job{background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:14px;margin:10px 0}.job img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}.stat{display:inline-block;background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:14px;margin:5px;min-width:110px;text-align:center}.stat b{font-size:24px;color:#c9a227;display:block}</style></head>
 <body>
 <div style="text-align:center;padding:8px;font-size:12px">✉️ kgngroupinfo@gmail.com 🇮🇳 +91 9650705808</div>
 <header><b>🏢 KGN GROUP</b><small>YOUR TRUSTED SERVICE PARTNER • SINCE JUNE 2011</small>
 <nav id="nav"></nav>
 <select id="lang" onchange="setLang()" style="width:auto;padding:8px"><option value="en">🌐 English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select>
-<select id="loc" style="width:auto;padding:8px"><option>📍 Delhi, India</option><option>📍 Mumbai, India</option><option>📍 Riyadh, Saudi Arabia (Coming Soon)</option><option>📍 Jeddah, Saudi Arabia (Coming Soon)</option><option>📍 Dammam, Saudi Arabia (Coming Soon)</option></select></header>
+<select id="loc" style="width:auto;padding:8px"><option>📍 Delhi, India</option><option>📍 Mumbai, India</option><option>📍 Gulf Countries (Coming Soon)</option><option>📍 Europe (Planning)</option></select></header>
 
 <div class="page" id="p-home"><div class="hero">
 <p style="color:#c9a227">SINCE JUNE 2011 • DELHI, INDIA</p>
 <h1 id="h1">Find <span>Trusted Professionals</span> for All Your Service Needs</h1>
 <p id="h2">KGN GROUP connects you with verified service providers for home, office and commercial needs.</p>
-<p><b style="background:#c9a227;color:#000;padding:6px 14px;border-radius:20px">🇸🇦 Saudi Arabia — Coming Soon</b></p>
+<p><span class="badge live">🇮🇳 India — Live</span><span class="badge soon">🌍 Gulf Countries — Coming Soon</span><span class="badge plan">🇪🇺 Europe — Planning</span></p>
 <input id="search" placeholder="🔍 Search service... CCTV, AC, Electrical" oninput="draw();page('services')">
 <button class="gold" onclick="page('customer')">Book Service</button>
 <button class="gold" onclick="page('quote')">Get Quotation</button>
 <button class="gold" onclick="page('vendor')">Join as Vendor</button>
 <p>🛡️ Verified Professionals 🔒 Safe & Secure ⚡ Quick Service 🎧 24/7 Support</p>
+<h2>🌍 KGN GROUP <span>Duniya Bhar Me</span></h2>
+<div class="map"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
+<div class="pin" style="left:68%;top:42%">🟢<small>India — Live</small></div>
+<div class="pin" style="left:60%;top:40%">🟡<small>Gulf — Coming Soon</small></div>
+<div class="pin" style="left:50%;top:28%">🔵<small>Europe — Planning</small></div>
+<div class="pin" style="left:22%;top:34%">🔵<small>USA / Canada — Planning</small></div></div>
+<p style="text-align:center"><button class="gold" onclick="page('global')">Pura Global Plan Dekho ›</button></p>
 <h2>Popular Services</h2><div class="grid" id="pop"></div>
 </div></div>
 
-<div class="page" id="p-about"><section><h2>About <span>KGN GROUP</span></h2>
-<p>KGN GROUP ki shuruaat <b>June 2011</b> me <b>Delhi, India</b> se hui thi. 15 saal se zyada ke tajurbe ke saath KGN GROUP India me customers ka bharosa ban chuka hai. Electronics, CCTV, Networking, Telecommunication, AC, Electrical, Smart Home aur Maintenance ke verified professionals hamare paas hain.</p>
-<p>Ab hum Saudi Arabia me service shuru karne ja rahe hain. <b>Coming Soon in Saudi Arabia.</b></p></section></div>
+<div class="page" id="p-global"><div class="wrap"><h2>🌍 Our Global <span>Expansion Plan</span></h2>
+<div class="map"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
+<div class="pin" style="left:68%;top:42%">🟢<small>India — Live</small></div>
+<div class="pin" style="left:60%;top:40%">🟡<small>Gulf — Coming Soon</small></div>
+<div class="pin" style="left:50%;top:28%">🔵<small>Europe — Planning</small></div>
+<div class="pin" style="left:22%;top:34%">🔵<small>USA / Canada — Planning</small></div>
+<div class="pin" style="left:82%;top:78%">🔵<small>Australia — Planning</small></div></div>
+<section><h3>🟢 Live Hai</h3><p><b>🇮🇳 India</b> — Delhi se June 2011 se service chal rahi hai.</p></section>
+<section><h3>🟡 Coming Soon — Gulf Countries</h3><p>🇸🇦 Saudi Arabia 🇦🇪 UAE 🇶🇦 Qatar 🇰🇼 Kuwait 🇴🇲 Oman 🇧🇭 Bahrain</p>
+<button class="gold" onclick="page('vendor')">Vendor Bano</button></section>
+<section><h3>🔵 Planning Me Hai — Europe & English Countries</h3><p>🇬🇧 UK 🇺🇸 USA 🇨🇦 Canada 🇩🇪 Germany 🇫🇷 France 🇮🇹 Italy 🇪🇸 Spain 🇦🇺 Australia</p></section>
+</div></div>
 
-<div class="page" id="p-services"><div class="wrap">
-<h2 id="shead">Our Service <span>Categories</span></h2>
+<div class="page" id="p-about"><section><h2>About <span>KGN GROUP</span></h2>
+<p>KGN GROUP ki shuruaat <b>June 2011</b> me <b>Delhi, India</b> se hui thi. 15 saal se zyada ke tajurbe ke saath KGN GROUP India me customers ka bharosa ban chuka hai.</p>
+<p><span class="badge live">🇮🇳 India — Live</span><span class="badge soon">🌍 Gulf — Coming Soon</span><span class="badge plan">🇪🇺 Europe — Planning</span></p></section></div>
+
+<div class="page" id="p-services"><div class="wrap"><h2 id="shead">Our Service <span>Categories</span></h2>
 <input id="search2" placeholder="🔍 Search service..." oninput="search.value=this.value;draw()">
 <p>Photo par dabao, us service ki puri detail khulegi.</p>
 <div class="grid" id="cats">Photo load ho rahi hai...</div></div></div>
 
 <div class="page" id="p-quote"><section><h2>Get <span>Quotation</span></h2>
 <input id="qname" placeholder="Full Name"><input id="qphone" placeholder="Mobile Number">
-<select id="qservice"></select><textarea id="qwork" placeholder="Kaam ki detail likho, kya karwana hai"></textarea>
+<select id="qservice"></select><textarea id="qwork" placeholder="Kaam ki detail likho"></textarea>
 <button class="gold" style="width:100%" onclick="quotation()">Quotation Maango</button></section></div>
 
 <div class="page" id="p-awards"><section><h2>Our Journey & <span>Achievements</span></h2>
 <p><b style="color:#c9a227">June 2011</b> — Shuruaat Delhi, India se hui.</p>
 <p><b style="color:#c9a227">2011 - Today</b> — India me hazaron customers ka bharosa jeeta.</p>
-<p><b style="color:#c9a227">Coming Soon</b> — Saudi Arabia me service shuru hone wali hai.</p></section></div>
+<p><b style="color:#c9a227">Coming Soon</b> — Gulf Countries me service shuru hone wali hai.</p>
+<p><b style="color:#c9a227">Planning</b> — Europe aur English countries me aage ka plan hai.</p></section></div>
 
 <div class="page" id="p-gallery"><div class="wrap"><h2>Our <span>Gallery</span></h2><div class="grid" id="gal"></div></div></div>
 
@@ -54,25 +74,51 @@
 <textarea id="feed" placeholder="Apna feedback likho"></textarea>
 <button class="gold" onclick="feedback()">Feedback Bhejo</button><div id="feedlist"></div></section></div>
 
-<div class="page" id="p-vendor"><section class="white"><h2>Vendor <span>Registration</span></h2>
-<input placeholder="Full Name"><select id="vcountry" onchange="rate()"></select>
-<input placeholder="Mobile Number"><button class="gold" onclick="sendOtp('v')">Send OTP</button><div id="votpbox"></div>
-<input id="votp" placeholder="Enter OTP"><input placeholder="Email"><select id="vservice"></select>
+<div class="page" id="p-vendor">
+<section class="white"><h2>Vendor <span>Registration</span></h2>
+<input id="vname" placeholder="Full Name"><select id="vcountry" onchange="rate()"></select>
+<input id="vphone" placeholder="Mobile Number"><button class="gold" onclick="sendOtp('v')">Send OTP</button><div id="votpbox"></div>
+<input id="votp" placeholder="Enter OTP"><input id="vemail" placeholder="Email"><select id="vservice"></select>
 <p id="charge"><b></b></p>
-<label>Upload Iqama <input type="file"></label><label>Upload Passport <input type="file"></label>
-<label>Upload Education Certificate <input type="file"></label><label>Upload Photo <input type="file"></label>
-<p><input type="checkbox" style="width:auto"> I agree to Terms and Conditions</p>
+<label>Upload Iqama <input type="file" id="docIqama"></label>
+<label>Upload Passport <input type="file" id="docPass"></label>
+<label>Upload Education Certificate <input type="file" id="docEdu"></label>
+<label>Upload Photo <input type="file" id="docPhoto"></label>
+<p><input type="checkbox" id="vagree" style="width:auto"> I agree to Terms and Conditions</p>
 <button class="gold" style="width:100%" onclick="vendor()">Register</button></section>
-<section><h2>Vendor <span>My Leads</span></h2><select id="lcountry" onchange="show()"></select><div id="leads"></div></section></div>
 
-<div class="page" id="p-admin"><section><h2>Admin <span>Panel</span></h2>
-<p>Total Customers: 1,248 | Vendors: 356 | Requests: 892 | Leads: 2,104 | Payment: 28,500 SAR</p>
+<section><h2>Vendor <span>Dashboard</span></h2><div id="vprofile">Pehle upar registration karo.</div>
+<p>⭐ Meri Rating: <b style="color:#c9a227">4.8</b> | ✅ Complete Kaam: <b id="vdone">0</b></p>
+<h3>📋 Available Leads</h3>
+<select id="lcountry" onchange="show()"></select><div id="leads"></div>
+<h3>🧰 My Jobs</h3><div id="myjobs"></div>
+<h3>📄 Mere Documents</h3><div id="vdocs">Registration ke baad dikhenge.</div>
+<h3>⭐ Reviews</h3><div id="vreviews"></div>
+<h3>🎧 Support</h3>
+<button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Support</button>
+<button class="gold" onclick="alert('Audio/Video call app me aayega')">📞 Audio Call</button>
+<button class="gold" onclick="alert('Audio/Video call app me aayega')">🎥 Video Call</button>
+</section></div>
+
+<div class="page" id="p-admin"><div class="wrap"><h2>Admin <span>Panel</span></h2>
+<div id="stats"></div>
+<section><h3>👥 Customers</h3><div id="aCustomers"></div></section>
+<section><h3>🧰 Vendors — Approval / Documents</h3><div id="aVendors"></div></section>
+<section><h3>📋 Service Requests & Leads</h3><div id="aLeads"></div></section>
+<section><h3>💰 Payments — 10 SAR Tracking</h3><div id="aPay"></div>
 <input placeholder="Lead Fee" value="10 SAR"><input placeholder="Bank Name"><input placeholder="IBAN"><input placeholder="Payment Gateway">
-<button class="gold" onclick="alert('Saved')">Save Payment Settings</button><div id="adminleads"></div></section></div>
+<button class="gold" onclick="alert('Saved')">Save Payment Settings</button></section>
+<section><h3>✅ Completed Jobs — Completion Photo ke saath</h3><div id="aDone"></div></section>
+<section><h3>⭐ Customer Feedback & Vendor Ratings</h3><div id="aFeed"></div></section>
+<section><h3>🖼️ Gallery Management</h3><p>Gallery ki photo GitHub repo me upload karne se website par aa jati hai.</p>
+<button class="gold" onclick="page('gallery')">Gallery Dekho</button></section>
+<section><h3>🔔 Notifications</h3><input id="notif" placeholder="Sab ko message bhejo">
+<button class="gold" onclick="alert('Notification bhej diya: '+notif.value)">Bhejo</button></section>
+<section><h3>📊 Reports</h3><div id="aReport"></div></section>
+</div></div>
 
-<div class="page" id="p-contact"><footer>
-<h2>Contact <span>KGN GROUP</span></h2>
-<p>Since June 2011 • Delhi, India<br>🇸🇦 Saudi Arabia — Coming Soon</p>
+<div class="page" id="p-contact"><footer><h2>Contact <span>KGN GROUP</span></h2>
+<p>Since June 2011 • Delhi, India<br>🌍 Gulf Countries — Coming Soon<br>🇪🇺 Europe — Planning</p>
 <p>✉️ kgngroupinfo@gmail.com<br>🇮🇳 +91 9650705808</p>
 <button class="gold" onclick="location.href='tel:+919650705808'">📞 Call Karo</button>
 <button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Karo</button><br><br>
@@ -88,28 +134,28 @@
 </div></div>
 
 <script>
-let pages=[["home","Home"],["about","About"],["services","Services"],["awards","Awards"],["gallery","Gallery"],["customer","Customer"],["vendor","Vendor"],["contact","Contact"]];
+let pages=[["home","Home"],["about","About"],["services","Services"],["global","Global"],["awards","Awards"],["gallery","Gallery"],["customer","Customer"],["vendor","Vendor"],["contact","Contact"]];
 nav.innerHTML=pages.map(p=>'<a id="n-'+p[0]+'" onclick="page(\''+p[0]+'\')">'+p[1]+'</a>').join('');
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
 document.getElementById('p-'+id).classList.add('show');
 document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));
-let n=document.getElementById('n-'+id);if(n)n.classList.add('on');window.scrollTo(0,0)}
+let n=document.getElementById('n-'+id);if(n)n.classList.add('on');window.scrollTo(0,0);show()}
 let data=[
 ["Electronics","TV, LED, LCD repair aur installation|Home theatre aur speaker setup|Inverter, battery aur stabilizer service|Electronic board level repair|Naye electronic item ki fitting"],
-["CCTV & Security System","CCTV camera installation, ghar dukaan office ke liye|DVR, NVR setup aur hard disk lagana|Mobile par live camera dekhna, remote viewing|Purane camera ki repair aur wire change|Night vision, IP camera aur wireless camera"],
-["Networking & Internet","WiFi router setup aur signal badhana|LAN cable bichhana aur network point banana|Office network setup, switch aur server rack|Internet slow problem theek karna|Access point aur repeater lagana"],
-["Telecommunication","Telephone line installation aur repair|Intercom system lagana|Fiber optic cable ka kaam|Signal booster lagana|Office communication setup"],
-["EPABX","EPABX system installation, office ke liye|Extension number setup karna|Purane EPABX ki repair aur programming|Intercom phone lagana aur wire bichhana|Call transfer aur recording setup"],
-["Video Door Phone","Video door phone installation|Darwaze par camera aur andar screen lagana|Lock ke saath connect karna|Purane system ki repair|Villa aur building ke liye pura setup"],
-["Audio Door Phone","Audio door phone installation|Bell aur speaker system lagana|Building intercom setup|Wire aur handset repair|Gate se ghar tak baat karne ka system"],
-["Automation","Gate automation, remote se gate kholna|Light aur fan automation|Motor aur shutter automation|Sensor lagana|Office aur ghar ka smart control"],
-["Smart Home","Mobile se light, fan, AC control|Smart switch aur smart plug lagana|Voice control setup, Alexa Google|Smart lock installation|Pura ghar smart banana"],
-["Electrical","Wiring aur rewiring ka kaam|MCB, switch board aur socket lagana|Light, fan, chandelier installation|Short circuit aur fault theek karna|Inverter aur generator connection"],
-["AC & HVAC","AC installation aur shifting|AC service, gas bharna aur cooling theek karna|Split, window aur central AC repair|Duct cleaning aur HVAC maintenance|AC ki pipe aur wire ka kaam"],
-["Home Appliances","Fridge, washing machine repair|Microwave, oven aur geyser service|RO water purifier installation aur service|Chimney aur gas stove repair|Sab home appliance ki fitting"],
-["Preventive Maintenance","Har mahine regular checkup|AC, CCTV, electrical ki samay par service|Office aur building ka maintenance contract|Problem aane se pehle roktham|Report aur record rakhna"],
-["Emergency Maintenance","24 ghante emergency service|Bijli, paani, AC ki turant repair|Raat ko bhi technician bhejna|Jaldi se jaldi kaam pura karna|Ghar, dukaan, office sab ke liye"],
-["Renovation","Ghar aur office ka renovation|Paint, tile aur false ceiling ka kaam|Kitchen aur bathroom banana|Wiring aur plumbing ke saath pura kaam|Purani jagah ko naya banana"]];
+["CCTV & Security System","CCTV camera installation|DVR, NVR setup|Mobile par live camera|Purane camera ki repair|Night vision, IP camera"],
+["Networking & Internet","WiFi router setup|LAN cable aur network point|Office network setup|Internet slow problem|Access point lagana"],
+["Telecommunication","Telephone line installation|Intercom system|Fiber optic cable|Signal booster|Office communication setup"],
+["EPABX","EPABX installation|Extension setup|Repair aur programming|Intercom phone lagana|Call transfer setup"],
+["Video Door Phone","Video door phone installation|Camera aur screen lagana|Lock connect karna|Purane system ki repair|Villa building setup"],
+["Audio Door Phone","Audio door phone installation|Bell speaker system|Building intercom|Wire handset repair|Gate se baat ka system"],
+["Automation","Gate automation|Light fan automation|Motor shutter automation|Sensor lagana|Smart control"],
+["Smart Home","Mobile se light fan AC control|Smart switch plug|Voice control Alexa Google|Smart lock|Pura ghar smart"],
+["Electrical","Wiring rewiring|MCB switch board socket|Light fan installation|Short circuit theek karna|Inverter generator connection"],
+["AC & HVAC","AC installation shifting|AC service gas cooling|Split window central AC repair|Duct cleaning HVAC|Pipe wire ka kaam"],
+["Home Appliances","Fridge washing machine repair|Microwave oven geyser|RO purifier service|Chimney gas stove repair|Sab appliance fitting"],
+["Preventive Maintenance","Har mahine checkup|Samay par service|Maintenance contract|Problem se pehle roktham|Report record"],
+["Emergency Maintenance","24 ghante emergency|Turant repair|Raat ko technician|Jaldi kaam pura|Ghar dukaan office"],
+["Renovation","Ghar office renovation|Paint tile false ceiling|Kitchen bathroom|Wiring plumbing|Purani jagah nayi"]];
 let countries=[["Saudi Arabia","10 SAR"],["India","₹235"],["USA","$2.67"],["UAE","9.8 AED"],["Qatar","9.7 QAR"],["Kuwait","0.82 KWD"],["Oman","1.03 OMR"],["Pakistan","Rs 745"],["Bangladesh","৳325"],["Nepal","Rs 375"]];
 vcountry.innerHTML=lcountry.innerHTML=countries.map((c,i)=>'<option value="'+i+'">'+c[0]+' — '+c[1]+'</option>').join('');
 cservice.innerHTML=vservice.innerHTML=qservice.innerHTML=data.map(d=>'<option>'+d[0]+'</option>').join('');
@@ -132,24 +178,56 @@ let otp={},rating=0;
 stars.innerHTML=[1,2,3,4,5].map(i=>'<span class="star" onclick="rateStar('+i+')">★</span>').join('');
 function rateStar(i){rating=i;document.querySelectorAll('.star').forEach((s,j)=>s.className='star'+(j<i?' on':''))}
 function sendOtp(t){otp[t]=Math.floor(1000+Math.random()*9000);document.getElementById(t+'otpbox').innerHTML='<h3 style="color:#c9a227;text-align:center">OTP: '+otp[t]+'</h3>'}
-function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=JSON.parse(localStorage.leads||'[]');
-l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value,loc:loc.value,status:'Pending'});
-localStorage.leads=JSON.stringify(l);profile.innerHTML='<p>👤 <b>'+cname.value+'</b> | '+cphone.value+' | '+loc.value+'</p>';alert('Booking Done');show()}
+function getL(){return JSON.parse(localStorage.leads||'[]')}
+function setL(l){localStorage.leads=JSON.stringify(l)}
+function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=getL();
+l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value,loc:loc.value,status:'Pending',pay:'Pending',job:'Available'});
+setL(l);profile.innerHTML='<p>👤 <b>'+cname.value+'</b> | '+cphone.value+'</p>';alert('Booking Done');show()}
 function quotation(){alert('Quotation request mil gayi. Hum jald call karenge.');page('customer')}
-function feedback(){let f=JSON.parse(localStorage.feed||'[]');f.push({r:rating,t:feed.value});localStorage.feed=JSON.stringify(f);showFeed()}
-function showFeed(){let f=JSON.parse(localStorage.feed||'[]');feedlist.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')}
-function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');alert('Vendor Registered')}
-function unlock(i){let l=JSON.parse(localStorage.leads||'[]');alert(l[i].name+' '+l[i].phone+' '+l[i].addr)}
-function setStatus(i,s){let l=JSON.parse(localStorage.leads||'[]');l[i].status=s;localStorage.leads=JSON.stringify(l);show()}
-function show(){let l=JSON.parse(localStorage.leads||'[]'),amt=countries[lcountry.value][1];
-myreq.innerHTML=l.map((x,i)=>'<p><b>'+x.service+'</b> — '+x.loc+'<br>Status: <b style="color:#c9a227">'+(x.status||'Pending')+'</b><br><select onchange="setStatus('+i+',this.value)"><option>Pending</option><option>Assigned</option><option>In Progress</option><option>Completed</option></select></p>').join('')||'Abhi koi request nahi hai';
-leads.innerHTML=l.map((x,i)=>'<p><b>'+x.service+'</b> — Contact Locked<br><button class="gold" onclick="unlock('+i+')">Pay '+amt+' to Unlock</button></p>').join('')||'No leads yet';
-adminleads.innerHTML=l.map(x=>'<p>'+x.service+' - '+x.name+' - '+x.phone+' - '+(x.status||'Pending')+'</p>').join('');showFeed()}
+function feedback(){let f=JSON.parse(localStorage.feed||'[]');f.push({r:rating,t:feed.value});localStorage.feed=JSON.stringify(f);show()}
+function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');
+if(!vagree.checked)return alert('Terms par tick karo');
+let v=JSON.parse(localStorage.vendors||'[]');
+v.push({name:vname.value,phone:vphone.value,email:vemail.value,service:vservice.value,country:countries[vcountry.value][0],approved:'Pending',
+docs:[docIqama.files[0]?.name||'Iqama nahi diya',docPass.files[0]?.name||'Passport nahi diya',docEdu.files[0]?.name||'Certificate nahi diya',docPhoto.files[0]?.name||'Photo nahi diya']});
+localStorage.vendors=JSON.stringify(v);alert('Vendor Registered. Company approval ke baad lead milegi.');show()}
+function acceptJob(i){let l=getL();l[i].job='Accepted';l[i].status='Assigned';setL(l);alert('Lead Accept ho gayi. Ab 10 SAR dekar customer detail unlock karo.');show()}
+function unlock(i){let l=getL();l[i].pay='Paid';setL(l);alert('Payment ho gaya. Customer: '+l[i].name+' '+l[i].phone+' '+l[i].addr);show()}
+function startJob(i){let l=getL();l[i].job='In Progress';l[i].status='In Progress';setL(l);show()}
+function doneJob(i){let inp=document.getElementById('donephoto'+i);
+if(!inp.files[0])return alert('Pehle completion photo lagao, phir DONE dabao');
+let r=new FileReader();r.onload=function(){let l=getL();l[i].job='DONE';l[i].status='Completed';l[i].donePhoto=r.result;l[i].doneTime=new Date().toLocaleString();setL(l);
+alert('✅ Site Close ho gayi. Completion photo Admin ko bhej di gayi.');show()};r.readAsDataURL(inp.files[0])}
+function approveVendor(i,s){let v=JSON.parse(localStorage.vendors||'[]');v[i].approved=s;localStorage.vendors=JSON.stringify(v);show()}
+function setPay(i,s){let l=getL();l[i].pay=s;setL(l);show()}
+function show(){let l=getL(),v=JSON.parse(localStorage.vendors||'[]'),f=JSON.parse(localStorage.feed||'[]'),amt=countries[lcountry.value][1];
+myreq.innerHTML=l.map(x=>'<div class="job"><b>'+x.service+'</b> — '+x.loc+'<br>Status: <b style="color:#c9a227">'+x.status+'</b>'+(x.donePhoto?'<br>✅ Kaam complete, photo aa gayi hai':'')+'</div>').join('')||'Abhi koi request nahi hai';
+feedlist.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('');
+let me=v[v.length-1];
+if(me){vprofile.innerHTML='👤 <b>'+me.name+'</b> | '+me.phone+' | '+me.service+' | '+me.country+'<br>Company Approval: <b style="color:#c9a227">'+me.approved+'</b>';
+vdocs.innerHTML=me.docs.map(d=>'📄 '+d+'<br>').join('')}
+vdone.innerHTML=l.filter(x=>x.job=='DONE').length;
+leads.innerHTML=l.map((x,i)=>x.job=='Available'?'<div class="job"><b>'+x.service+'</b> — '+x.loc+'<br>Customer detail locked hai 🔒<br><button class="gold" onclick="acceptJob('+i+')">Accept / Apply</button></div>':'').join('')||'Abhi koi nayi lead nahi hai';
+myjobs.innerHTML=l.map((x,i)=>x.job!='Available'?'<div class="job"><b>'+x.service+'</b> — Job Status: <b style="color:#c9a227">'+x.job+'</b><br>'+
+(x.pay!='Paid'?'<button class="gold" onclick="unlock('+i+')">Pay '+amt+' — Customer Detail Unlock</button>'
+:'👤 '+x.name+'<br>📞 '+x.phone+'<br>📍 '+x.addr+'<br><button class="gold" onclick="location.href=\'tel:'+x.phone+'\'">Call</button><button class="gold" onclick="alert(\'Audio/Video call app me aayega\')">🎥 Video Call</button>')+
+(x.job=='Accepted'?'<br><button class="gold" onclick="startJob('+i+')">▶️ Kaam Shuru Karo</button>':'')+
+(x.job=='In Progress'?'<br><label>📸 Completion Photo Lagao<input type="file" accept="image/*" id="donephoto'+i+'"></label><button class="green" style="width:100%" onclick="doneJob('+i+')">✅ DONE — Site Close Karo</button>':'')+
+(x.job=='DONE'?'<br>✅ Site Close — '+x.doneTime+(x.donePhoto?'<img src="'+x.donePhoto+'">':''):'')+'</div>':'').join('')||'Abhi koi job nahi hai. Upar Available Leads se Accept karo.';
+vreviews.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')||'Abhi koi review nahi';
+stats.innerHTML='<div class="stat"><b>'+l.length+'</b>Customers</div><div class="stat"><b>'+v.length+'</b>Vendors</div><div class="stat"><b>'+l.length+'</b>Requests</div><div class="stat"><b>'+l.filter(x=>x.job=='DONE').length+'</b>Completed</div><div class="stat"><b>'+(l.filter(x=>x.pay=='Paid').length*10)+' SAR</b>Payment</div>';
+aCustomers.innerHTML=l.map(x=>'<div class="job">👤 <b>'+x.name+'</b> | '+x.phone+' | '+x.service+'</div>').join('')||'Koi customer nahi';
+aVendors.innerHTML=v.map((x,i)=>'<div class="job">🧰 <b>'+x.name+'</b> | '+x.phone+' | '+x.service+' | '+x.country+'<br>Approval: <b style="color:#c9a227">'+x.approved+'</b><br>'+x.docs.map(d=>'📄 '+d+'<br>').join('')+'<button class="green" onclick="approveVendor('+i+',\'Approved\')">Approve</button><button class="red" onclick="approveVendor('+i+',\'Rejected\')">Reject</button></div>').join('')||'Koi vendor nahi';
+aLeads.innerHTML=l.map((x,i)=>'<div class="job"><b>'+x.service+'</b> — '+x.name+' | Status: '+x.status+' | Job: '+x.job+'<br><button class="gold" onclick="acceptJob('+i+')">Vendor ko Assign Karo</button></div>').join('')||'Koi lead nahi';
+aPay.innerHTML=l.map((x,i)=>'<div class="job"><b>'+x.service+'</b> — 10 SAR — Payment: <b style="color:#c9a227">'+x.pay+'</b><br><button class="green" onclick="setPay('+i+',\'Approved\')">Approved</button><button class="gold" onclick="setPay('+i+',\'Pending\')">Pending</button><button class="red" onclick="setPay('+i+',\'Rejected\')">Rejected</button></div>').join('')||'Koi payment nahi';
+aDone.innerHTML=l.map(x=>x.job=='DONE'?'<div class="job">✅ <b>'+x.service+'</b> — '+x.name+' — '+x.doneTime+(x.donePhoto?'<img src="'+x.donePhoto+'">':'')+'</div>':'').join('')||'Abhi koi job complete nahi hua';
+aFeed.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')||'Koi feedback nahi';
+aReport.innerHTML='<p>Total Requests: '+l.length+'<br>Completed: '+l.filter(x=>x.job=='DONE').length+'<br>Pending: '+l.filter(x=>x.status=='Pending').length+'<br>Payment Aaya: '+(l.filter(x=>x.pay=='Paid').length*10)+' SAR</p>'}
 let T={en:["Find Trusted Professionals for All Your Service Needs","KGN GROUP connects you with verified service providers.","Our Service Categories"],
 ar:["اعثر على مهنيين موثوقين لجميع احتياجات الخدمة","تربطك KGN GROUP بمقدمي خدمة موثوقين.","فئات الخدمة"],
 hi:["अपनी सभी सेवा जरूरतों के लिए भरोसेमंद प्रोफेशनल पाएं","KGN GROUP आपको सत्यापित सेवा प्रदाताओं से जोड़ता है।","हमारी सेवा श्रेणियां"],
 bn:["আপনার সব সেবার জন্য বিশ্বস্ত পেশাদার খুঁজুন","KGN GROUP আপনাকে যাচাই করা সেবা প্রদানকারীদের সাথে যুক্ত করে।","আমাদের সেবার বিভাগ"]};
 function setLang(){let t=T[lang.value];h1.innerHTML=t[0];h2.innerHTML=t[1];shead.innerHTML=t[2];document.body.dir=lang.value=='ar'?'rtl':'ltr'}
-function adminLogin(){if(prompt('Admin Password')=='kgn2011'){page('admin');show()}else alert('Galat password')}
-rate();show();page('home');
+function adminLogin(){if(prompt('Admin Password')=='kgn2011'){page('admin')}else alert('Galat password')}
+rate();page('home');
 </script></body></html>
