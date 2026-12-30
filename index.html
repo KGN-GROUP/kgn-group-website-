@@ -61,7 +61,7 @@ let countries=[["Saudi Arabia","10 SAR"],["India","₹235"],["USA","$2.67"],["UA
 vcountry.innerHTML=lcountry.innerHTML=countries.map((c,i)=>'<option value="'+i+'">'+c[0]+' — '+c[1]+'</option>').join('');
 cservice.innerHTML=vservice.innerHTML=names.map(n=>'<option>'+n+'</option>').join('');
 function rate(){charge.innerHTML='<b>Lead Charge: '+countries[vcountry.value][1]+' (10 SAR ke barabar)</b>'}
-fetch('https://api.github.com/repos/kgngroupinfo-creator/kgn-group-website-/contents/')
+fetch('https://api.github.com/repos/KGN-GROUP/kgn-group-website-/contents/')
 .then(r=>r.json()).then(files=>{
 let imgs=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));
 let h=imgs.map((f,i)=>'<div class="card" onclick="pick(\''+(names[i]||'Service')+'\')"><img src="'+f.download_url+'"><b>'+(names[i]||'KGN Service')+'</b></div>').join('');
