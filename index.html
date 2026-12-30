@@ -1,38 +1,60 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KGN GROUP</title>
-<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227;z-index:5}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block}.gold{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:25px;font-weight:bold}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}#modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;overflow:auto;padding:16px}#box{background:#151515;border:1px solid #c9a227;border-radius:16px;max-width:600px;margin:20px auto;padding:20px;line-height:1.8}#box img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px}</style></head>
+<style>body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;padding:12px;border-bottom:1px solid #c9a227;z-index:5}header b{font-size:22px;letter-spacing:2px}header small{color:#c9a227;display:block}nav a{color:#fff;text-decoration:none;margin:6px;display:inline-block;cursor:pointer}nav a.on{color:#c9a227;font-weight:bold}.gold{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;margin:4px}.hero,.wrap{max-width:1100px;margin:auto;padding:24px}.hero h1{font-size:38px}span{color:#c9a227}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#1a1a1a;border:1px solid #c9a227;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}.card img{width:100%;height:200px;object-fit:cover;object-position:top}section{background:#111;border:1px solid #c9a22755;border-radius:16px;padding:22px;margin:16px auto;max-width:850px;line-height:1.7}input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;box-sizing:border-box}.white{background:#fff;color:#111}.white input,.white select{background:#fff;color:#111}footer{text-align:center;padding:24px}.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}.page{display:none}.page.show{display:block}#modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;overflow:auto;padding:16px}#box{background:#151515;border:1px solid #c9a227;border-radius:16px;max-width:600px;margin:20px auto;padding:20px;line-height:1.8}#box img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px}.star{font-size:34px;cursor:pointer;color:#555}.on{color:#c9a227}</style></head>
 <body>
-<div style="text-align:center;padding:8px;font-size:12px">✉️ kgngroupinfo@gmail.com 🇮🇳 +91 9650705808 🇸🇦 +966 541337646</div>
+<div style="text-align:center;padding:8px;font-size:12px">✉️ kgngroupinfo@gmail.com 🇮🇳 +91 9650705808</div>
 <header><b>🏢 KGN GROUP</b><small>YOUR TRUSTED SERVICE PARTNER • SINCE JUNE 2011</small>
-<nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#customer">Customer</a><a href="#vendor">Vendor</a><a href="#contact">Contact</a></nav></header>
+<nav id="nav"></nav>
+<select id="lang" onchange="setLang()" style="width:auto;padding:8px"><option value="en">🌐 English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select>
+<select id="loc" style="width:auto;padding:8px"><option>📍 Delhi, India</option><option>📍 Mumbai, India</option><option>📍 Riyadh, Saudi Arabia (Coming Soon)</option><option>📍 Jeddah, Saudi Arabia (Coming Soon)</option><option>📍 Dammam, Saudi Arabia (Coming Soon)</option></select></header>
 
-<div class="hero" id="home"><p style="color:#c9a227">SINCE JUNE 2011 • DELHI, INDIA</p>
-<h1>Find <span>Trusted Professionals</span> for All Your Service Needs</h1>
-<p>KGN GROUP connects you with verified service providers for home, office and commercial needs.</p>
+<div class="page" id="p-home"><div class="hero">
+<p style="color:#c9a227">SINCE JUNE 2011 • DELHI, INDIA</p>
+<h1 id="h1">Find <span>Trusted Professionals</span> for All Your Service Needs</h1>
+<p id="h2">KGN GROUP connects you with verified service providers for home, office and commercial needs.</p>
 <p><b style="background:#c9a227;color:#000;padding:6px 14px;border-radius:20px">🇸🇦 Saudi Arabia — Coming Soon</b></p>
-<button class="gold" onclick="go('customer')">Book Service</button> <button class="gold" onclick="go('vendor')">Join as Vendor</button>
-<p>🛡️ Verified Professionals 🔒 Safe & Secure ⚡ Quick Service 🎧 24/7 Support</p></div>
+<input id="search" placeholder="🔍 Search service... CCTV, AC, Electrical" oninput="draw();page('services')">
+<button class="gold" onclick="page('customer')">Book Service</button>
+<button class="gold" onclick="page('quote')">Get Quotation</button>
+<button class="gold" onclick="page('vendor')">Join as Vendor</button>
+<p>🛡️ Verified Professionals 🔒 Safe & Secure ⚡ Quick Service 🎧 24/7 Support</p>
+<h2>Popular Services</h2><div class="grid" id="pop"></div>
+</div></div>
 
-<section id="about"><h2>About <span>KGN GROUP</span></h2>
+<div class="page" id="p-about"><section><h2>About <span>KGN GROUP</span></h2>
 <p>KGN GROUP ki shuruaat <b>June 2011</b> me <b>Delhi, India</b> se hui thi. 15 saal se zyada ke tajurbe ke saath KGN GROUP India me customers ka bharosa ban chuka hai. Electronics, CCTV, Networking, Telecommunication, AC, Electrical, Smart Home aur Maintenance ke verified professionals hamare paas hain.</p>
-<p>Ab hum Saudi Arabia me service shuru karne ja rahe hain. <b>Coming Soon in Saudi Arabia.</b></p></section>
+<p>Ab hum Saudi Arabia me service shuru karne ja rahe hain. <b>Coming Soon in Saudi Arabia.</b></p></section></div>
 
-<div class="wrap" id="services"><h2>Our Service <span>Categories</span></h2><p>Photo par dabao, us service ki puri detail khulegi.</p><div class="grid" id="cats">Photo load ho rahi hai...</div></div>
+<div class="page" id="p-services"><div class="wrap">
+<h2 id="shead">Our Service <span>Categories</span></h2>
+<input id="search2" placeholder="🔍 Search service..." oninput="search.value=this.value;draw()">
+<p>Photo par dabao, us service ki puri detail khulegi.</p>
+<div class="grid" id="cats">Photo load ho rahi hai...</div></div></div>
 
-<section id="awards"><h2>Our Journey & <span>Achievements</span></h2>
+<div class="page" id="p-quote"><section><h2>Get <span>Quotation</span></h2>
+<input id="qname" placeholder="Full Name"><input id="qphone" placeholder="Mobile Number">
+<select id="qservice"></select><textarea id="qwork" placeholder="Kaam ki detail likho, kya karwana hai"></textarea>
+<button class="gold" style="width:100%" onclick="quotation()">Quotation Maango</button></section></div>
+
+<div class="page" id="p-awards"><section><h2>Our Journey & <span>Achievements</span></h2>
 <p><b style="color:#c9a227">June 2011</b> — Shuruaat Delhi, India se hui.</p>
 <p><b style="color:#c9a227">2011 - Today</b> — India me hazaron customers ka bharosa jeeta.</p>
-<p><b style="color:#c9a227">Coming Soon</b> — Saudi Arabia me service shuru hone wali hai.</p></section>
+<p><b style="color:#c9a227">Coming Soon</b> — Saudi Arabia me service shuru hone wali hai.</p></section></div>
 
-<div class="wrap" id="gallery"><h2>Our <span>Gallery</span></h2><div class="grid" id="gal"></div></div>
+<div class="page" id="p-gallery"><div class="wrap"><h2>Our <span>Gallery</span></h2><div class="grid" id="gal"></div></div></div>
 
-<section id="customer"><h2>Customer <span>Booking</span></h2>
+<div class="page" id="p-customer"><section><h2>Customer <span>Registration / Login</span></h2>
 <input id="cname" placeholder="Full Name"><input placeholder="Email">
-<select><option>+966 Saudi Arabia</option><option>+91 India</option><option>+971 UAE</option><option>+974 Qatar</option></select>
+<select><option>+91 India</option><option>+966 Saudi Arabia</option><option>+971 UAE</option><option>+974 Qatar</option></select>
 <input id="cphone" placeholder="Mobile Number"><select id="cservice"></select><textarea id="caddr" placeholder="Full Address"></textarea>
 <button class="gold" style="width:100%" onclick="sendOtp('c')">Send OTP</button><div id="cotpbox"></div>
-<input id="cotp" placeholder="Enter OTP"><button class="gold" style="width:100%" onclick="book()">Verify & Book</button></section>
+<input id="cotp" placeholder="Enter OTP"><button class="gold" style="width:100%" onclick="book()">Verify & Book</button>
+<div id="profile"></div></section>
+<section><h2>My <span>Requests</span></h2><div id="myreq"></div>
+<h3>Feedback & Rating</h3><div id="stars"></div>
+<textarea id="feed" placeholder="Apna feedback likho"></textarea>
+<button class="gold" onclick="feedback()">Feedback Bhejo</button><div id="feedlist"></div></section></div>
 
-<section class="white" id="vendor"><h2>Vendor <span>Registration</span></h2>
+<div class="page" id="p-vendor"><section class="white"><h2>Vendor <span>Registration</span></h2>
 <input placeholder="Full Name"><select id="vcountry" onchange="rate()"></select>
 <input placeholder="Mobile Number"><button class="gold" onclick="sendOtp('v')">Send OTP</button><div id="votpbox"></div>
 <input id="votp" placeholder="Enter OTP"><input placeholder="Email"><select id="vservice"></select>
@@ -41,28 +63,37 @@
 <label>Upload Education Certificate <input type="file"></label><label>Upload Photo <input type="file"></label>
 <p><input type="checkbox" style="width:auto"> I agree to Terms and Conditions</p>
 <button class="gold" style="width:100%" onclick="vendor()">Register</button></section>
+<section><h2>Vendor <span>My Leads</span></h2><select id="lcountry" onchange="show()"></select><div id="leads"></div></section></div>
 
-<section><h2>My <span>Leads</span></h2><select id="lcountry" onchange="show()"></select><div id="leads"></div></section>
-
-<section id="admin" style="display:none"><h2>Admin <span>Panel</span></h2>
+<div class="page" id="p-admin"><section><h2>Admin <span>Panel</span></h2>
 <p>Total Customers: 1,248 | Vendors: 356 | Requests: 892 | Leads: 2,104 | Payment: 28,500 SAR</p>
 <input placeholder="Lead Fee" value="10 SAR"><input placeholder="Bank Name"><input placeholder="IBAN"><input placeholder="Payment Gateway">
-<button class="gold" onclick="alert('Saved')">Save Payment Settings</button><div id="adminleads"></div></section>
+<button class="gold" onclick="alert('Saved')">Save Payment Settings</button><div id="adminleads"></div></section></div>
 
-<footer id="contact"><b>KGN GROUP</b> • Since June 2011 • Delhi, India<br>🇸🇦 Saudi Arabia — Coming Soon<br>
-✉️ kgngroupinfo@gmail.com<br>🇮🇳 +91 9650705808 🇸🇦 +966 541337646<br><br>
-<button class="gold" onclick="location.href='https://wa.me/966541337646'">WhatsApp Karo</button><br><br>
-<a href="#" style="color:#888" onclick="adminLogin();return false">Admin Login</a></footer>
-<a class="wa" href="https://wa.me/966541337646">💬</a>
+<div class="page" id="p-contact"><footer>
+<h2>Contact <span>KGN GROUP</span></h2>
+<p>Since June 2011 • Delhi, India<br>🇸🇦 Saudi Arabia — Coming Soon</p>
+<p>✉️ kgngroupinfo@gmail.com<br>🇮🇳 +91 9650705808</p>
+<button class="gold" onclick="location.href='tel:+919650705808'">📞 Call Karo</button>
+<button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Karo</button><br><br>
+<a href="#" style="color:#888" onclick="adminLogin();return false">Admin Login</a></footer></div>
 
+<a class="wa" href="https://wa.me/919650705808">💬</a>
 <div id="modal"><div id="box">
 <button class="gold" style="float:right" onclick="modal.style.display='none'">✕ Band Karo</button>
 <h2 id="mtitle"></h2><img id="mimg"><div id="mdesc"></div>
 <p>🛡️ Verified Professional &nbsp; ⚡ Quick Service &nbsp; 🎧 24/7 Support</p>
 <button class="gold" style="width:100%" onclick="bookNow()">Book Karo</button>
+<button class="gold" style="width:100%" onclick="modal.style.display='none';page('quote')">Get Quotation</button>
 </div></div>
 
 <script>
+let pages=[["home","Home"],["about","About"],["services","Services"],["awards","Awards"],["gallery","Gallery"],["customer","Customer"],["vendor","Vendor"],["contact","Contact"]];
+nav.innerHTML=pages.map(p=>'<a id="n-'+p[0]+'" onclick="page(\''+p[0]+'\')">'+p[1]+'</a>').join('');
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+document.getElementById('p-'+id).classList.add('show');
+document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));
+let n=document.getElementById('n-'+id);if(n)n.classList.add('on');window.scrollTo(0,0)}
 let data=[
 ["Electronics","TV, LED, LCD repair aur installation|Home theatre aur speaker setup|Inverter, battery aur stabilizer service|Electronic board level repair|Naye electronic item ki fitting"],
 ["CCTV & Security System","CCTV camera installation, ghar dukaan office ke liye|DVR, NVR setup aur hard disk lagana|Mobile par live camera dekhna, remote viewing|Purane camera ki repair aur wire change|Night vision, IP camera aur wireless camera"],
@@ -81,28 +112,44 @@ let data=[
 ["Renovation","Ghar aur office ka renovation|Paint, tile aur false ceiling ka kaam|Kitchen aur bathroom banana|Wiring aur plumbing ke saath pura kaam|Purani jagah ko naya banana"]];
 let countries=[["Saudi Arabia","10 SAR"],["India","₹235"],["USA","$2.67"],["UAE","9.8 AED"],["Qatar","9.7 QAR"],["Kuwait","0.82 KWD"],["Oman","1.03 OMR"],["Pakistan","Rs 745"],["Bangladesh","৳325"],["Nepal","Rs 375"]];
 vcountry.innerHTML=lcountry.innerHTML=countries.map((c,i)=>'<option value="'+i+'">'+c[0]+' — '+c[1]+'</option>').join('');
-cservice.innerHTML=vservice.innerHTML=data.map(d=>'<option>'+d[0]+'</option>').join('');
+cservice.innerHTML=vservice.innerHTML=qservice.innerHTML=data.map(d=>'<option>'+d[0]+'</option>').join('');
 function rate(){charge.innerHTML='<b>Lead Charge: '+countries[vcountry.value][1]+' (10 SAR ke barabar)</b>'}
-let cur=0;
+let cur=0,imgs=[];
 fetch('https://api.github.com/repos/KGN-GROUP/kgn-group-website-/contents/')
-.then(r=>r.json()).then(files=>{
-let imgs=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));
-let h=imgs.map((f,i)=>'<div class="card" onclick="openDetail('+i+',\''+f.download_url+'\')"><img src="'+f.download_url+'"><b>'+(data[i]?data[i][0]:'KGN Service')+'</b><br><small style="color:#c9a227">Detail Dekho ›</small></div>').join('');
-cats.innerHTML=h||'Photo nahi mili';gal.innerHTML=h;
-}).catch(e=>cats.innerHTML='Photo load nahi hui, refresh karo');
+.then(r=>r.json()).then(files=>{imgs=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));draw()})
+.catch(e=>cats.innerHTML='Photo load nahi hui, refresh karo');
+function card(x){return '<div class="card" onclick="openDetail('+x.i+',\''+x.f.download_url+'\')"><img src="'+x.f.download_url+'"><b>'+(data[x.i]?data[x.i][0]:'KGN Service')+'</b><br><small style="color:#c9a227">Detail Dekho ›</small></div>'}
+function draw(){let q=search.value.toLowerCase();
+let list=imgs.map((f,i)=>({f,i})).filter(x=>!q||(data[x.i]&&data[x.i][0].toLowerCase().includes(q)));
+cats.innerHTML=list.map(card).join('')||'Ye service nahi mili';
+gal.innerHTML=imgs.map((f,i)=>card({f,i})).join('');
+pop.innerHTML=imgs.slice(0,4).map((f,i)=>card({f,i})).join('')}
 function openDetail(i,img){cur=i;mtitle.innerHTML=data[i]?data[i][0]:'KGN Service';mimg.src=img;
 mdesc.innerHTML='<h3 style="color:#c9a227">Is service me kya kya kaam hota hai:</h3>'+(data[i]?data[i][1].split('|').map(x=>'✅ '+x+'<br>').join(''):'');
 modal.style.display='block';modal.scrollTop=0}
-function bookNow(){modal.style.display='none';if(data[cur])cservice.value=data[cur][0];go('customer')}
-let otp={};
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function bookNow(){modal.style.display='none';if(data[cur])cservice.value=data[cur][0];page('customer')}
+let otp={},rating=0;
+stars.innerHTML=[1,2,3,4,5].map(i=>'<span class="star" onclick="rateStar('+i+')">★</span>').join('');
+function rateStar(i){rating=i;document.querySelectorAll('.star').forEach((s,j)=>s.className='star'+(j<i?' on':''))}
 function sendOtp(t){otp[t]=Math.floor(1000+Math.random()*9000);document.getElementById(t+'otpbox').innerHTML='<h3 style="color:#c9a227;text-align:center">OTP: '+otp[t]+'</h3>'}
-function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=JSON.parse(localStorage.leads||'[]');l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value});localStorage.leads=JSON.stringify(l);alert('Booking Done');show()}
+function book(){if(cotp.value!=otp.c)return alert('Wrong OTP');let l=JSON.parse(localStorage.leads||'[]');
+l.push({name:cname.value,phone:cphone.value,service:cservice.value,addr:caddr.value,loc:loc.value,status:'Pending'});
+localStorage.leads=JSON.stringify(l);profile.innerHTML='<p>👤 <b>'+cname.value+'</b> | '+cphone.value+' | '+loc.value+'</p>';alert('Booking Done');show()}
+function quotation(){alert('Quotation request mil gayi. Hum jald call karenge.');page('customer')}
+function feedback(){let f=JSON.parse(localStorage.feed||'[]');f.push({r:rating,t:feed.value});localStorage.feed=JSON.stringify(f);showFeed()}
+function showFeed(){let f=JSON.parse(localStorage.feed||'[]');feedlist.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')}
 function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');alert('Vendor Registered')}
 function unlock(i){let l=JSON.parse(localStorage.leads||'[]');alert(l[i].name+' '+l[i].phone+' '+l[i].addr)}
+function setStatus(i,s){let l=JSON.parse(localStorage.leads||'[]');l[i].status=s;localStorage.leads=JSON.stringify(l);show()}
 function show(){let l=JSON.parse(localStorage.leads||'[]'),amt=countries[lcountry.value][1];
+myreq.innerHTML=l.map((x,i)=>'<p><b>'+x.service+'</b> — '+x.loc+'<br>Status: <b style="color:#c9a227">'+(x.status||'Pending')+'</b><br><select onchange="setStatus('+i+',this.value)"><option>Pending</option><option>Assigned</option><option>In Progress</option><option>Completed</option></select></p>').join('')||'Abhi koi request nahi hai';
 leads.innerHTML=l.map((x,i)=>'<p><b>'+x.service+'</b> — Contact Locked<br><button class="gold" onclick="unlock('+i+')">Pay '+amt+' to Unlock</button></p>').join('')||'No leads yet';
-adminleads.innerHTML=l.map(x=>'<p>'+x.service+' - '+x.name+' - '+x.phone+'</p>').join('')}
-function adminLogin(){if(prompt('Admin Password')=='kgn2011'){admin.style.display='block';go('admin');show()}else alert('Galat password')}
-rate();show();
+adminleads.innerHTML=l.map(x=>'<p>'+x.service+' - '+x.name+' - '+x.phone+' - '+(x.status||'Pending')+'</p>').join('');showFeed()}
+let T={en:["Find Trusted Professionals for All Your Service Needs","KGN GROUP connects you with verified service providers.","Our Service Categories"],
+ar:["اعثر على مهنيين موثوقين لجميع احتياجات الخدمة","تربطك KGN GROUP بمقدمي خدمة موثوقين.","فئات الخدمة"],
+hi:["अपनी सभी सेवा जरूरतों के लिए भरोसेमंद प्रोफेशनल पाएं","KGN GROUP आपको सत्यापित सेवा प्रदाताओं से जोड़ता है।","हमारी सेवा श्रेणियां"],
+bn:["আপনার সব সেবার জন্য বিশ্বস্ত পেশাদার খুঁজুন","KGN GROUP আপনাকে যাচাই করা সেবা প্রদানকারীদের সাথে যুক্ত করে।","আমাদের সেবার বিভাগ"]};
+function setLang(){let t=T[lang.value];h1.innerHTML=t[0];h2.innerHTML=t[1];shead.innerHTML=t[2];document.body.dir=lang.value=='ar'?'rtl':'ltr'}
+function adminLogin(){if(prompt('Admin Password')=='kgn2011'){page('admin');show()}else alert('Galat password')}
+rate();show();page('home');
 </script></body></html>
