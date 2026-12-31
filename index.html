@@ -25,6 +25,8 @@
 <div class="pin" style="left:22%;top:34%">🔵<small>USA / Canada — Planning</small></div></div>
 <p style="text-align:center"><button class="gold" onclick="page('global')">Pura Global Plan Dekho ›</button></p>
 <h2>Popular Services</h2><div class="grid" id="pop"></div>
+<h2>🧰 Hamare <span>Verified Vendors</span></h2>
+<div class="grid" id="publicVendors"></div>
 </div></div>
 
 <div class="page" id="p-global"><div class="wrap"><h2>🌍 Our Global <span>Expansion Plan</span></h2>
@@ -81,11 +83,20 @@
 <button class="gold" onclick="feedback()">Feedback Bhejo</button><div id="feedlist"></div></section></div>
 
 <div class="page" id="p-vendor">
+<section><h2>Vendor <span>Login</span></h2>
+<p>Pehle se register ho to mobile number aur apna banaya password dalo.</p>
+<input id="vlphone" placeholder="Mobile Number (country code ke saath, jaise +91 98XXXXXXXX)">
+<input id="vlpass" type="password" placeholder="Apna Password">
+<button class="gold" style="width:100%" onclick="vendorLogin()">Login Karo</button>
+<button class="red" style="width:100%" onclick="vendorLogout()">Logout</button>
+<div id="vloginmsg"></div></section>
 <section class="white"><h2>Vendor <span>Registration</span></h2>
 <input id="vname" placeholder="Full Name"><select id="vcountry" onchange="rate()"></select>
 <select id="vcode" class="codes"></select>
 <input id="vphone" placeholder="Mobile Number"><button class="gold" onclick="sendOtp('v')">Get OTP</button><div id="votpbox"></div>
 <input id="votp" placeholder="Upar dikha OTP yaha likho"><input id="vemail" placeholder="Email"><select id="vservice"></select>
+<input id="vpass" type="password" placeholder="Apna Password Banao (login ke liye)">
+<input id="vpass2" type="password" placeholder="Password Dobara Likho">
 <p id="charge"><b></b></p>
 <label>Upload Iqama <input type="file" id="docIqama"></label>
 <label>Upload Passport <input type="file" id="docPass"></label>
@@ -94,7 +105,7 @@
 <p><input type="checkbox" id="vagree" style="width:auto"> I agree to Terms and Conditions</p>
 <button class="gold" style="width:100%" onclick="vendor()">Register</button></section>
 <section><h2>Vendor <span>My Panel</span></h2>
-<div id="vprofile" style="text-align:center">Pehle upar registration karo.</div>
+<div id="vprofile" style="text-align:center">Pehle upar login ya registration karo.</div>
 <div style="text-align:center">
 <div class="stat"><b id="vLeads">0</b>Lead Mili</div>
 <div class="stat"><b id="vDone">0</b>Kaam Complete</div>
@@ -103,7 +114,7 @@
 <h3>📋 Available Leads</h3>
 <select id="lcountry" onchange="show()"></select><div id="leads"></div>
 <h3>🧰 My Jobs</h3><div id="myjobs"></div>
-<h3>📄 Mere Documents</h3><div id="vdocs">Registration ke baad dikhenge.</div>
+<h3>📄 Mere Documents</h3><div id="vdocs">Login ke baad dikhenge.</div>
 <h3>⭐ Reviews</h3><div id="vreviews"></div>
 <h3>🎧 Support</h3>
 <button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Support</button>
@@ -113,15 +124,12 @@
 
 <div class="page" id="p-admin"><div class="wrap"><h2>Admin <span>Panel</span></h2>
 <div id="stats"></div>
-
 <section><h3>📸 Service Photo Edit — Har service ki sahi photo lagao</h3>
 <p>Jis service ki photo galat hai, uske saamne sahi photo chuno. Turant website par badal jayegi.</p>
 <div id="aSvcPhotos"></div></section>
-
 <section><h3>🧾 Quotation Requests — Price Bhar Ke Bhejo</h3>
 <button class="green" onclick="excel('quotes')">📥 Quotation Excel Download</button>
 <div id="aQuotes"></div></section>
-
 <section><h3>✏️ Website Edit — Home se Contact tak sab badlo</h3>
 <label>Home ka bada title<input id="eTitle"></label>
 <label>Home ki neeche wali line<textarea id="eSub"></textarea></label>
@@ -130,7 +138,6 @@
 <label>Email<input id="eEmail"></label>
 <label>Phone Number<input id="ePhone"></label>
 <button class="green" style="width:100%" onclick="saveContent()">💾 Save Karo</button></section>
-
 <section><h3>🏦 Payment Settings — Bank / Gateway Details</h3>
 <label>Lead Fee<input id="pFee"></label>
 <label>Bank Name<input id="pBank"></label>
@@ -140,13 +147,11 @@
 <label>UPI ID<input id="pUpi"></label>
 <label>Payment Gateway Link<input id="pGateway"></label>
 <button class="green" style="width:100%" onclick="savePay()">💾 Payment Details Save Karo</button></section>
-
 <section><h3>🖼️ Gallery Edit</h3>
 <label>Gallery me photo jodo<input type="file" accept="image/*" id="galFile"></label>
 <input id="galTitle" placeholder="Photo ka naam">
 <button class="green" onclick="addGallery()">➕ Gallery Me Jodo</button>
 <div id="aGallery"></div></section>
-
 <section><h3>📥 Excel Sheet Download</h3>
 <button class="green" onclick="excel('customers')">👥 Customer Excel</button>
 <button class="green" onclick="excel('vendors')">🧰 Vendor Excel</button>
@@ -158,7 +163,7 @@
 <section><h3>✅ Completed Jobs</h3><div id="aDone"></div></section>
 <section><h3>⭐ Customer Feedback</h3><div id="aFeed"></div></section>
 <section><h3>🔔 Notifications</h3><input id="notif" placeholder="Sab ko message bhejo">
-<button class="gold" onclick="alert('Notification bhej diya: '+notif.value)">Bhejo</button></section>
+<button class="gold" onclick="sendNotif()">Bhejo</button><div id="aNotif"></div></section>
 <section><h3>📊 Reports</h3><div id="aReport"></div></section>
 </div></div>
 
@@ -166,8 +171,8 @@
 <p>Since June 2011 • Delhi, India<br>🌍 Gulf Countries — Coming Soon<br>🇪🇺 Europe — Planning</p>
 <p>✉️ <span id="cEmail">kgngroupinfo@gmail.com</span><br>🇮🇳 <span id="cPhone">+91 9650705808</span></p>
 <button class="gold" onclick="location.href='tel:+919650705808'">📞 Call Karo</button>
-<button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Karo</button><br><br>
-<a href="#" style="color:#888" onclick="adminLogin();return false"/a></footer></div>
+<button class="gold" onclick="location.href='https://wa.me/919650705808'">WhatsApp Karo</button>
+</footer></div>
 
 <a class="wa" href="https://wa.me/919650705808">💬</a>
 <div id="modal"><div id="box">
@@ -237,13 +242,20 @@ function openDetail(i){cur=i;mtitle.innerHTML=data[i][0];mimg.src=svcImg(i);
 mdesc.innerHTML='<h3 style="color:#c9a227">Is service me kya kya kaam hota hai:</h3>'+data[i][1].split('|').map(x=>'✅ '+x+'<br>').join('');
 modal.style.display='block';modal.scrollTop=0}
 function bookNow(){modal.style.display='none';cservice.value=data[cur][0];page('customer')}
-let otp={},rating=0;
+let otp={},rating=0,otpTimer={};
 stars.innerHTML=[1,2,3,4,5].map(i=>'<span class="star" onclick="rateStar('+i+')">★</span>').join('');
 function rateStar(i){rating=i;document.querySelectorAll('.star').forEach((s,j)=>s.className='star'+(j<i?' on':''))}
 function sendOtp(t){otp[t]=Math.floor(1000+Math.random()*9000);
-document.getElementById(t+'otpbox').innerHTML='<div class="otpbox">Tumhara OTP ye hai, neeche likh do<b>'+otp[t]+'</b></div>'}
+let box=document.getElementById(t+'otpbox'),sec=20;
+clearInterval(otpTimer[t]);
+box.innerHTML='<div class="otpbox">Tumhara OTP ye hai, neeche likh do<b>'+otp[t]+'</b><small id="'+t+'otptime">'+sec+' second me hat jayega</small></div>';
+otpTimer[t]=setInterval(function(){sec--;
+let el=document.getElementById(t+'otptime');
+if(sec<=0){clearInterval(otpTimer[t]);box.innerHTML='<p style="color:#c9a227">OTP screen se hat gaya. Dobara chahiye to Get OTP dabao.</p>'}
+else if(el)el.innerHTML=sec+' second me hat jayega'},1000)}
 function getL(){return JSON.parse(localStorage.leads||'[]')}
 function setL(l){localStorage.leads=JSON.stringify(l)}
+function getV(){return JSON.parse(localStorage.vendors||'[]')}
 function getQ(){return JSON.parse(localStorage.quotes||'[]')}
 function getPay(){return JSON.parse(localStorage.payset||'{"fee":"10 SAR","bank":"","holder":"KGN GROUP","acc":"","iban":"","upi":"","gateway":""}')}
 function payText(){let p=getPay(),h='';
@@ -269,22 +281,48 @@ if(!price)return alert('Pehle price bharo');
 let msg='Namaste '+q.name+', KGN GROUP ki taraf se aapka Quotation:%0A%0AService: '+q.service+'%0ARequirement: '+q.item+'%0AQuantity: '+q.qty+'%0ADetail: '+q.req+'%0A%0A💰 Total Price: '+price+'%0A%0AKGN GROUP, Since June 2011';
 window.open('https://wa.me/'+q.phone.replace(/[^0-9]/g,'')+'?text='+msg)}
 function feedback(){let f=JSON.parse(localStorage.feed||'[]');f.push({r:rating,t:feed.value});localStorage.feed=JSON.stringify(f);show()}
-function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');
+function readFile(inp){return new Promise(function(res){if(!inp.files[0])return res('');
+let r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){res('')};r.readAsDataURL(inp.files[0])})}
+async function vendor(){if(votp.value!=otp.v)return alert('Wrong OTP');
 if(!vagree.checked)return alert('Terms par tick karo');
-let save=function(photo){let v=JSON.parse(localStorage.vendors||'[]');
-v.push({name:vname.value,phone:vcode.value.split(' ')[0]+' '+vphone.value,email:vemail.value,service:vservice.value,country:countries[vcountry.value][0],approved:'Pending',photo:photo||'',date:new Date().toISOString(),
-docs:[docIqama.files[0]?.name||'Iqama nahi diya',docPass.files[0]?.name||'Passport nahi diya',docEdu.files[0]?.name||'Certificate nahi diya',docPhoto.files[0]?.name||'Photo nahi diya']});
-localStorage.vendors=JSON.stringify(v);alert('Vendor Registered');show()};
-if(docPhoto.files[0]){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(docPhoto.files[0])}else save('')}
-function acceptJob(i){let l=getL(),v=JSON.parse(localStorage.vendors||'[]');l[i].job='Accepted';l[i].status='Assigned';l[i].vendor=v.length?v[v.length-1].name:'Vendor';setL(l);alert('Lead Accept ho gayi');show()}
+if(!vpass.value)return alert('Apna password banao');
+if(vpass.value!=vpass2.value)return alert('Dono password ek jaise nahi hain');
+let photo=await readFile(docPhoto),iq=await readFile(docIqama),pa=await readFile(docPass),ed=await readFile(docEdu);
+let v=getV();
+v.push({name:vname.value,phone:vcode.value.split(' ')[0]+' '+vphone.value,email:vemail.value,pass:vpass.value,service:vservice.value,country:countries[vcountry.value][0],approved:'Pending',photo:photo||'',date:new Date().toISOString(),
+docs:[docIqama.files[0]?.name||'Iqama nahi diya',docPass.files[0]?.name||'Passport nahi diya',docEdu.files[0]?.name||'Certificate nahi diya',docPhoto.files[0]?.name||'Photo nahi diya'],
+docData:[iq,pa,ed,photo]});
+localStorage.vendors=JSON.stringify(v);
+localStorage.curVendor=v.length-1;
+alert('✅ Vendor Registered. Ab isi mobile number aur password se login hoga.');show()}
+function vendorLogin(){let v=getV(),ph=vlphone.value.replace(/[^0-9+]/g,'');
+let i=v.findIndex(x=>x.phone.replace(/[^0-9+]/g,'')==ph&&x.pass==vlpass.value);
+if(i<0){vloginmsg.innerHTML='<p style="color:#e74c3c">❌ Mobile number ya password galat hai.</p>';return}
+localStorage.curVendor=i;
+vloginmsg.innerHTML='<p style="color:#1db954">✅ Login ho gaya, '+v[i].name+'</p>';show()}
+function vendorLogout(){localStorage.removeItem('curVendor');vloginmsg.innerHTML='<p>Logout ho gaya.</p>';show()}
+function openDoc(i,j){let x=getV()[i];let d=(x.docData||[])[j];
+if(!d)return alert('Ye document upload nahi hua hai');
+let w=window.open('','_blank');
+w.document.write('<title>'+x.docs[j]+'</title><body style="margin:0;background:#111"><img src="'+d+'" style="width:100%"><iframe src="'+d+'" style="width:100%;height:100vh;border:0"></iframe></body>')}
+function deleteVendor(i){let v=getV();
+if(!confirm('Pakka delete karna hai? '+v[i].name+' hamesha ke liye hat jayega.'))return;
+v.splice(i,1);localStorage.vendors=JSON.stringify(v);
+if(localStorage.curVendor==i)localStorage.removeItem('curVendor');
+alert('🗑️ Vendor delete ho gaya');show()}
+function acceptJob(i){let l=getL(),v=getV(),me=v[localStorage.curVendor];
+if(!me)return alert('Pehle vendor login karo');
+l[i].job='Accepted';l[i].status='Assigned';l[i].vendor=me.name;setL(l);alert('Lead Accept ho gayi');show()}
 function unlock(i){let l=getL();l[i].pay='Paid';setL(l);alert('✅ Payment ho gaya');show()}
 function startJob(i){let l=getL();l[i].job='In Progress';l[i].status='In Progress';setL(l);show()}
 function doneJob(i){let inp=document.getElementById('donephoto'+i);
 if(!inp.files[0])return alert('Pehle completion photo lagao');
 let r=new FileReader();r.onload=function(){let l=getL();l[i].job='DONE';l[i].status='Completed';l[i].donePhoto=r.result;l[i].doneTime=new Date().toLocaleString();l[i].doneDate=new Date().toISOString();setL(l);
 alert('✅ Site Close. Photo Gallery me chali gayi.');show()};r.readAsDataURL(inp.files[0])}
-function approveVendor(i,s){let v=JSON.parse(localStorage.vendors||'[]');v[i].approved=s;localStorage.vendors=JSON.stringify(v);show()}
+function approveVendor(i,s){let v=getV();v[i].approved=s;localStorage.vendors=JSON.stringify(v);show()}
 function setPay(i,s){let l=getL();l[i].pay=s;setL(l);show()}
+function sendNotif(){let n=JSON.parse(localStorage.notifs||'[]');n.push({t:notif.value,date:new Date().toLocaleString()});
+localStorage.notifs=JSON.stringify(n);alert('Notification bhej diya: '+notif.value);show()}
 function saveContent(){localStorage.content=JSON.stringify({title:eTitle.value,sub:eSub.value,about:eAbout.value,award:eAward.value,email:eEmail.value,phone:ePhone.value});
 applyContent();alert('✅ Save ho gaya')}
 function applyContent(){let c=JSON.parse(localStorage.content||'null');if(!c)return;
@@ -294,7 +332,7 @@ function loadEditor(){let c=JSON.parse(localStorage.content||'null'),p=getPay();
 eTitle.value=c?c.title:h1.innerText;eSub.value=c?c.sub:h2.innerText;eAbout.value=c?c.about:aboutText.innerText;
 eAward.value=c?c.award:awardText.innerText;eEmail.value=c?c.email:'kgngroupinfo@gmail.com';ePhone.value=c?c.phone:'+91 9650705808';
 pFee.value=p.fee;pBank.value=p.bank;pHolder.value=p.holder;pAcc.value=p.acc;pIban.value=p.iban;pUpi.value=p.upi;pGateway.value=p.gateway}
-function excel(type){let l=getL(),v=JSON.parse(localStorage.vendors||'[]'),q=getQ(),rows=[];
+function excel(type){let l=getL(),v=getV(),q=getQ(),rows=[];
 if(type=='quotes'){rows=[['Customer Name','Phone','Email','Service','Requirement Item','Quantity','Puri Detail','Price','Date']];
 q.forEach(x=>rows.push([x.name,x.phone,x.email,x.service,x.item,x.qty,x.req,x.price||'',(x.date||'').slice(0,10)]))}
 if(type=='customers'){rows=[['Name','Email','Phone','Service','Address','Location','Status','Date']];
@@ -307,19 +345,22 @@ if(type=='jobs'){rows=[['Customer','Phone','Service','Address','Vendor','Job Sta
 l.forEach(x=>rows.push([x.name,x.phone,x.service,x.addr,x.vendor||'',x.job,x.pay,(x.date||'').slice(0,10),(x.doneDate||'').slice(0,10)]))}
 let csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
-a.download='KGN-'+type+'.csv';a.click();alert('Excel download ho gayi. Price wala column khali hai, usme price bhar sakte ho.')}
-function show(){let l=getL(),v=JSON.parse(localStorage.vendors||'[]'),f=JSON.parse(localStorage.feed||'[]'),q=getQ(),amt=countries[lcountry.value][1];
+a.download='KGN-'+type+'.csv';a.click();alert('Excel download ho gayi.')}
+function show(){let l=getL(),v=getV(),f=JSON.parse(localStorage.feed||'[]'),q=getQ(),amt=countries[lcountry.value][1];
 custPay.innerHTML=payText();
+publicVendors.innerHTML=v.filter(x=>x.approved=='Approved').map(x=>'<div class="card">'+(x.photo?'<img src="'+x.photo+'">':'')+'<b>'+x.name+'</b><br><small style="color:#c9a227">'+x.service+'</small><br>4.8 ⭐</div>').join('')||'<p>Abhi koi approved vendor nahi hai.</p>';
 myreq.innerHTML=l.map(x=>'<div class="job"><b>'+x.service+'</b><br>Status: <b style="color:#c9a227">'+x.status+'</b></div>').join('')||'Abhi koi request nahi hai';
 feedlist.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('');
-let me=v[v.length-1];
+let me=v[localStorage.curVendor];
 if(me){vprofile.innerHTML=(me.photo?'<img class="dp" src="'+me.photo+'"><br>':'')+'👤 <b>'+me.name+'</b><br>'+me.phone+' | '+me.service+'<br>Approval: <b style="color:#c9a227">'+me.approved+'</b>';
-vdocs.innerHTML=me.docs.map(d=>'📄 '+d+'<br>').join('');
+vdocs.innerHTML=me.docs.map((d,j)=>'📄 '+d+((me.docData||[])[j]?' <button class="gold" onclick="openDoc('+localStorage.curVendor+','+j+')">👁️ Dekho</button>':'')+'<br>').join('');
 let mine=l.filter(j=>j.vendor==me.name);
 vLeads.innerHTML=mine.length;vDone.innerHTML=mine.filter(j=>j.job=='DONE').length;
 vMonth.innerHTML=mine.filter(j=>j.doneDate&&j.doneDate.slice(0,7)==new Date().toISOString().slice(0,7)).length}
+else{vprofile.innerHTML='Pehle upar login ya registration karo.';vdocs.innerHTML='Login ke baad dikhenge.';
+vLeads.innerHTML=vDone.innerHTML=vMonth.innerHTML=0}
 leads.innerHTML=l.map((x,i)=>x.job=='Available'?'<div class="job"><b>'+x.service+'</b> — '+x.loc+'<br>🔒 Locked<br><button class="gold" onclick="acceptJob('+i+')">Accept / Apply</button></div>':'').join('')||'Abhi koi nayi lead nahi hai';
-myjobs.innerHTML=l.map((x,i)=>x.job!='Available'?'<div class="job"><b>'+x.service+'</b> — <b style="color:#c9a227">'+x.job+'</b><br>'+
+myjobs.innerHTML=l.map((x,i)=>x.job!='Available'&&me&&x.vendor==me.name?'<div class="job"><b>'+x.service+'</b> — <b style="color:#c9a227">'+x.job+'</b><br>'+
 (x.pay!='Paid'?'<div class="paybox"><b>💳 '+amt+' yaha bhejo:</b><br>'+payText()+'</div><button class="green" style="width:100%" onclick="unlock('+i+')">✅ Payment Kar Diya — Unlock</button>'
 :'👤 '+x.name+'<br>📞 '+x.phone+'<br>📍 '+x.addr)+
 (x.job=='Accepted'?'<br><button class="gold" onclick="startJob('+i+')">▶️ Kaam Shuru</button>':'')+
@@ -329,11 +370,12 @@ vreviews.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')||'A
 stats.innerHTML='<div class="stat"><b>'+l.length+'</b>Customers</div><div class="stat"><b>'+v.length+'</b>Vendors</div><div class="stat"><b>'+q.length+'</b>Quotations</div><div class="stat"><b>'+l.filter(x=>x.job=='DONE').length+'</b>Completed</div><div class="stat"><b>'+(l.filter(x=>x.pay=='Paid').length*10)+' SAR</b>Payment</div>';
 aQuotes.innerHTML=q.map((x,i)=>'<div class="job">🧾 <b>'+x.name+'</b> | '+x.phone+'<br>Service: '+x.service+'<br>Requirement: <b>'+x.item+'</b> | Qty: '+x.qty+'<br>Detail: '+x.req+'<br><input id="qprice'+i+'" placeholder="Price bharo, jaise: 1500 SAR" value="'+(x.price||'')+'"><button class="gold" onclick="quotePrice('+i+')">💾 Price Save</button><button class="green" onclick="quoteSend('+i+')">📲 WhatsApp Par Quotation Bhejo</button></div>').join('')||'Abhi koi quotation request nahi aayi';
 aCustomers.innerHTML=l.map(x=>'<div class="job">👤 <b>'+x.name+'</b> | '+x.phone+' | '+x.service+'</div>').join('')||'Koi customer nahi';
-aVendors.innerHTML=v.map((x,i)=>'<div class="job">'+(x.photo?'<img class="dp" src="'+x.photo+'"><br>':'')+'🧰 <b>'+x.name+'</b> | '+x.phone+' | '+x.service+' | '+x.country+'<br>Approval: <b style="color:#c9a227">'+x.approved+'</b><br>'+x.docs.map(d=>'📄 '+d+'<br>').join('')+'<button class="green" onclick="approveVendor('+i+',\'Approved\')">Approve</button><button class="red" onclick="approveVendor('+i+',\'Rejected\')">Reject</button></div>').join('')||'Koi vendor nahi';
+aVendors.innerHTML=v.map((x,i)=>'<div class="job">'+(x.photo?'<img class="dp" src="'+x.photo+'"><br>':'')+'🧰 <b>'+x.name+'</b> | '+x.phone+' | '+x.service+' | '+x.country+'<br>Approval: <b style="color:#c9a227">'+x.approved+'</b><br>'+x.docs.map((d,j)=>'📄 '+d+((x.docData||[])[j]?' <button class="gold" onclick="openDoc('+i+','+j+')">👁️ Document Dekho</button>':'')+'<br>').join('')+'<button class="green" onclick="approveVendor('+i+',\'Approved\')">Approve</button><button class="red" onclick="approveVendor('+i+',\'Rejected\')">Reject</button><button class="red" onclick="deleteVendor('+i+')">🗑️ Delete Vendor</button></div>').join('')||'Koi vendor nahi';
 aLeads.innerHTML=l.map((x,i)=>'<div class="job"><b>'+x.service+'</b> — '+x.name+' | '+x.job+' | Vendor: '+(x.vendor||'-')+'<br><button class="gold" onclick="acceptJob('+i+')">Assign Karo</button></div>').join('')||'Koi lead nahi';
 aPay.innerHTML=l.map((x,i)=>'<div class="job"><b>'+x.service+'</b> — '+getPay().fee+' — <b style="color:#c9a227">'+x.pay+'</b><br><button class="green" onclick="setPay('+i+',\'Approved\')">Approved</button><button class="gold" onclick="setPay('+i+',\'Pending\')">Pending</button><button class="red" onclick="setPay('+i+',\'Rejected\')">Rejected</button></div>').join('')||'Koi payment nahi';
 aDone.innerHTML=l.map(x=>x.job=='DONE'?'<div class="job">✅ <b>'+x.service+'</b> — '+x.name+' — '+(x.vendor||'-')+(x.donePhoto?'<img src="'+x.donePhoto+'">':'')+'</div>':'').join('')||'Abhi koi job complete nahi';
 aFeed.innerHTML=f.map(x=>'<p>'+'★'.repeat(x.r)+' '+x.t+'</p>').join('')||'Koi feedback nahi';
+aNotif.innerHTML=JSON.parse(localStorage.notifs||'[]').map(x=>'<p>🔔 '+x.t+' <small>'+x.date+'</small></p>').join('');
 aReport.innerHTML='<p>Requests: '+l.length+'<br>Quotations: '+q.length+'<br>Completed: '+l.filter(x=>x.job=='DONE').length+'<br>Payment: '+(l.filter(x=>x.pay=='Paid').length*10)+' SAR</p>';
 drawGallery();loadEditor()}
 let T={en:["Find Trusted Professionals for All Your Service Needs","KGN GROUP connects you with verified service providers.","Our Service Categories"],
